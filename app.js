@@ -1,10 +1,10 @@
 const SUPABASE_URL = 'https://ychknuyluzjmsnlldbsk.supabase.co';
 
-const SUPABASE_KEY = 'YOUR_PUBLISHABLE_KEY_HERE';
+const SUPABASE_KEY = 'sb_publishable_ExoqHOQvKR_hohfpggegzg_lPeGpQRP';
 
 const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,https://ychknuyluzjmsnlldbsk.supabase.co/rest/v1/
-  SUPABASE_KEYsb_publishable_ExoqHOQvKR_hohfpggegzg_lPeGpQRP
+  SUPABASE_URL,
+  SUPABASE_KEY
 );
 const pages=[...document.querySelectorAll('.page')], nav=document.getElementById('nav');
 function navigate(){const id=(location.hash||'#home').slice(1);pages.forEach(p=>p.classList.toggle('active-page',p.id===id));document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id));nav.classList.remove('open');window.scrollTo(0,0)}
