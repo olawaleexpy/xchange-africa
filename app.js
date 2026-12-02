@@ -27,3 +27,18 @@ document.getElementById('accountForm').addEventListener('submit',e=>{
     'Account form ready. Supabase connection is the next step.';
 });
 document.getElementById('supportForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('supportResult').textContent='Support form preview complete. No message was sent.';e.target.reset()});
+fetch(`${SUPABASE_URL}/auth/v1/health`, {
+  headers: {
+    apikey: SUPABASE_KEY
+  }
+})
+.then(response => {
+  document.getElementById('accountMessage').textContent =
+    response.ok
+      ? 'Supabase server is reachable!'
+      : 'Supabase connection needs checking.';
+})
+.catch(() => {
+  document.getElementById('accountMessage').textContent =
+    'Could not reach Supabase. Check your connection.';
+});
