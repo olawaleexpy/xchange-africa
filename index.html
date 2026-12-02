@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071b2c">
+  <meta name="description" content="XCHANGE AFRICA — One Africa. Many Currencies. One Platform.">
+  <title>XCHANGE AFRICA</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="XCHANGE AFRICA home">
+      <span class="brand-mark">X</span>
+      <span><strong>XCHANGE AFRICA</strong><small>One Africa. Many Currencies. One Platform.</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  </header>
+
+  <nav class="nav" id="nav">
+    <a href="#home" class="active">Home</a>
+    <a href="#marketplace">Marketplace</a>
+    <a href="#requests">My requests</a>
+    <a href="#account">Account</a>
+    <a href="#support">Support</a>
+  </nav>
+
+  <main>
+    <section id="home" class="page active-page">
+      <div class="hero">
+        <span class="eyebrow">AFRICAN CURRENCY EXCHANGE PLATFORM</span>
+        <h1>One Africa.<br><em>Many Currencies.</em><br>One Platform.</h1>
+        <p>Discover exchange providers and manage your exchange requests in one place.</p>
+        <div class="actions">
+          <a class="btn primary" href="#marketplace">Explore marketplace</a>
+          <a class="btn secondary" href="#account">Create account</a>
+        </div>
+      </div>
+      <div class="notice"><strong>Prototype mode:</strong> Listings and requests shown here are sample data. No money is collected, transferred or held by this app.</div>
+      <div class="section-head"><div><span class="eyebrow">GET STARTED</span><h2>Your exchange hub</h2></div></div>
+      <div class="tiles">
+        <a class="tile" href="#marketplace"><span class="tile-icon">⇄</span><b>Find providers</b><small>Explore sample exchange listings</small></a>
+        <a class="tile" href="#requests"><span class="tile-icon">▤</span><b>Track requests</b><small>See your request status</small></a>
+        <a class="tile" href="#support"><span class="tile-icon">✦</span><b>Get support</b><small>Contact the support team</small></a>
+      </div>
+    </section>
+
+    <section id="marketplace" class="page">
+      <div class="page-heading"><span class="eyebrow">DISCOVER</span><h1>Exchange marketplace</h1><p>Browse example provider listings. These are demonstrations, not verified live offers.</p></div>
+      <div class="filter-row">
+        <input id="searchInput" type="search" placeholder="Search currency or country" aria-label="Search listings">
+        <select id="directionFilter" aria-label="Filter direction"><option value="all">All directions</option><option value="GHS → NGN">GHS → NGN</option><option value="NGN → GHS">NGN → GHS</option><option value="USD → GHS">USD → GHS</option></select>
+      </div>
+      <div id="listingList" class="listing-list"></div>
+      <p class="fineprint">Before any real exchange service launches, provider identity, licensing, fees, exchange terms and complaint handling must be checked. Actual transfers must be handled by appropriately authorised financial partners.</p>
+    </section>
+
+    <section id="requests" class="page">
+      <div class="page-heading"><span class="eyebrow">YOUR ACTIVITY</span><h1>My requests</h1><p>Requests you create in this demo are stored only on this device.</p></div>
+      <div id="requestList" class="request-list"><div class="empty">No exchange requests yet. Explore the marketplace to create a demo request.</div></div>
+    </section>
+
+    <section id="account" class="page">
+      <div class="page-heading"><span class="eyebrow">WELCOME</span><h1>Account</h1><p>This is a local interface preview. Real account creation is not connected yet.</p></div>
+      <form id="accountForm" class="form-card">
+        <label>Full name<input id="fullName" autocomplete="name" required placeholder="Enter your full name"></label>
+        <label>Email address<input id="email" type="email" autocomplete="email" required placeholder="Enter your email"></label>
+        <label>Choose a password<input id="password" type="password" minlength="8" required placeholder="At least 8 characters"></label>
+        <button class="btn primary full" type="submit">Preview account setup</button>
+        <p id="accountMessage" class="form-message" aria-live="polite"></p>
+        <p class="fineprint">Do not enter a real password. This prototype does not create or secure an account. Authentication will be connected after secure backend configuration.</p>
+      </form>
+    </section>
+
+    <section id="support" class="page">
+      <div class="page-heading"><span class="eyebrow">WE'RE HERE TO HELP</span><h1>Customer support</h1><p>Use this sample form to preview the support experience.</p></div>
+      <form id="supportForm" class="form-card">
+        <label>Your email<input type="email" id="supportEmail" required placeholder="name@example.com"></label>
+        <label>How can we help?<select id="supportTopic"><option>General enquiry</option><option>Exchange request</option><option>Provider verification</option><option>Technical support</option></select></label>
+        <label>Message<textarea id="supportMessage" rows="4" required placeholder="Write your message"></textarea></label>
+        <button class="btn primary full" type="submit">Preview support message</button>
+        <p id="supportResult" class="form-message" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer><span>© 2026 XCHANGE AFRICA</span><span>Prototype · No live transfers</span></footer>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+    }
+  </script>
+</body>
+</html>
