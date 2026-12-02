@@ -13,5 +13,9 @@ function getRequests(){try{return JSON.parse(localStorage.getItem('xchange_demo_
 function showRequests(){const rs=getRequests();document.getElementById('requestList').innerHTML=rs.length?rs.map(r=>`<article class="listing"><div><span class="direction">${r.dir}</span><h3>${r.name}</h3><p>Demo request · ${r.date}<br>Status: Preview only — not submitted to a provider</p></div><span class="sample">NOT A REAL TRANSFER</span></article>`).join(''):'<div class="empty">No exchange requests yet. Explore the marketplace to create a demo request.</div>'}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;const item=listings.find(x=>x.id===Number(b.dataset.id));const rs=getRequests();rs.unshift({name:item.name,dir:item.dir,date:new Date().toLocaleString()});localStorage.setItem('xchange_demo_requests',JSON.stringify(rs));showRequests();location.hash='#requests'});
 showRequests();
-document.getElementById('accountForm').addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('fullName').value.trim(),email=document.getElementById('email').value.trim(),pw=document.getElementById('password').value;if(pw.length<8){document.getElementById('accountMessage').textContent='Use at least 8 characters for this preview.';return}document.getElementById('accountMessage').textContent=`Thanks, ${name}. This is only a form preview; no account was created and your details were not sent.`;e.target.reset()});
+document.getElementById('accountForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  document.getElementById('accountMessage').textContent =
+    'Account form ready. Supabase connection is the next step.';
+});
 document.getElementById('supportForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('supportResult').textContent='Support form preview complete. No message was sent.';e.target.reset()});
