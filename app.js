@@ -31,16 +31,6 @@ function updateDashboard(session) {
         : 'Not available';
   }
 }
-  const loggedIn = Boolean(session);
-
-  dashboard.hidden = !loggedIn;
-  accountForm.hidden = loggedIn;
-  loginForm.parentElement.hidden = loggedIn;
-
-  if (loggedIn) {
-    customerEmail.textContent = session.user.email;
-  }
-}
 
 supabaseClient.auth.onAuthStateChange((event, session) => {
   updateDashboard(session);
