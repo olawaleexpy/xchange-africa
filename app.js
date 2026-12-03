@@ -23,7 +23,35 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!
 showRequests();
 document.getElementById('accountForm').addEventListener('submit', async (e) => {
   e.preventDefault();
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
 
+  const message = document.getElementById('loginMessage');
+  const button = e.currentTarget.querySelector('button[type="submit"]');
+
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+
+  button.disabled = true;
+  message.textContent = 'Signing in...';
+
+  try {
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) throw error;
+
+    message.textContent = 'Login successful! Welcome to XCHANGE AFRICA.';
+    e.currentTarget.reset();
+
+  } catch (error) {
+    message.textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
   const form = e.currentTarget;
   const message = document.getElementById('accountMessage');
   const button = form.querySelector('button[type="submit"]');
