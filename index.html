@@ -60,7 +60,26 @@
       <div class="page-heading"><span class="eyebrow">YOUR ACTIVITY</span><h1>My requests</h1><p>Requests you create in this demo are stored only on this device.</p></div>
       <div id="requestList" class="request-list"><div class="empty">No exchange requests yet. Explore the marketplace to create a demo request.</div></div>
     </section>
+<div class="form-card">
+  <h2>Welcome Back</h2>
+  <form id="loginForm">
+    <label>
+      Email address
+      <input id="loginEmail" type="email" required placeholder="Enter your email">
+    </label>
 
+    <label>
+      Password
+      <input id="loginPassword" type="password" required placeholder="Enter your password">
+    </label>
+
+    <button class="btn primary full" type="submit">
+      Login
+    </button>
+
+    <p id="loginMessage" class="form-message" aria-live="polite"></p>
+  </form>
+</div>
     <section id="account" class="page">
       <div class="page-heading"><span class="eyebrow">WELCOME</span><h1>Account</h1><p> <p>Create your XCHANGE AFRICA account securely with email confirmation.</p>.</p></div>
       <form id="accountForm" class="form-card">
