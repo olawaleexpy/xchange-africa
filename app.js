@@ -21,10 +21,45 @@ function getRequests(){try{return JSON.parse(localStorage.getItem('xchange_demo_
 function showRequests(){const rs=getRequests();document.getElementById('requestList').innerHTML=rs.length?rs.map(r=>`<article class="listing"><div><span class="direction">${r.dir}</span><h3>${r.name}</h3><p>Demo request · ${r.date}<br>Status: Preview only — not submitted to a provider</p></div><span class="sample">NOT A REAL TRANSFER</span></article>`).join(''):'<div class="empty">No exchange requests yet. Explore the marketplace to create a demo request.</div>'}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;const item=listings.find(x=>x.id===Number(b.dataset.id));const rs=getRequests();rs.unshift({name:item.name,dir:item.dir,date:new Date().toLocaleString()});localStorage.setItem('xchange_demo_requests',JSON.stringify(rs));showRequests();location.hash='#requests'});
 showRequests();
-document.getElementById('accountForm').addEventListener('submit',e=>{
+document.getElementById('accountForm').addEventListener('submit', async (e) => {
   e.preventDefault();
-  document.getElementById('accountMessage').textContent =
-    'Account form ready. Supabase connection is the next step.';
+
+  const form = e.currentTarget;
+  const message = document.getElementById('accountMessage');
+  const button = form.querySelector('button[type="submit"]');
+
+  const name = document.getElementById('fullName').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+
+  button.disabled = true;
+  message.textContent = 'Creating your account...';
+
+  try {
+    const { data, error } = await supabaseClient.auth.signUp({
+      email: email,
+      password: password,
+      options: {
+        data: {
+          full_name: name
+        },
+        emailRedirectTo: window.location.origin +
+          window.location.pathname
+      }
+    });
+
+    if (error) throw error;
+
+    message.textContent =
+      'Registration received! Please check your email to confirm your account.';
+
+    form.reset();
+
+  } catch (error) {
+    message.textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
 });
 document.getElementById('supportForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('supportResult').textContent='Support form preview complete. No message was sent.';e.target.reset()});
 fetch(`${SUPABASE_URL}/auth/v1/health`, {
