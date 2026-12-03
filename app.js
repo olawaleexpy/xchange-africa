@@ -6,6 +6,40 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
+const dashboard = document.getElementById('customerDashboard');
+const accountForm = document.getElementById('accountForm');
+const loginForm = document.getElementById('loginForm');
+const customerEmail = document.getElementById('customerEmail');
+
+function updateDashboard(session) {
+  const loggedIn = Boolean(session);
+
+  dashboard.hidden = !loggedIn;
+  accountForm.hidden = loggedIn;
+  loginForm.parentElement.hidden = loggedIn;
+
+  if (loggedIn) {
+    customerEmail.textContent = session.user.email;
+  }
+}
+
+supabaseClient.auth.onAuthStateChange((event, session) => {
+  updateDashboard(session);
+});
+
+supabaseClient.auth.getSession().then(({ data, error }) => {
+  if (!error) {
+    updateDashboard(data.session);
+  }
+});
+
+document.getElementById('logoutBtn').addEventListener('click', async () => {
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    alert(error.message);
+  }
+});
 const pages=[...document.querySelectorAll('.page')], nav=document.getElementById('nav');
 function navigate(){const id=(location.hash||'#home').slice(1);pages.forEach(p=>p.classList.toggle('active-page',p.id===id));document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id));nav.classList.remove('open');window.scrollTo(0,0)}
 window.addEventListener('hashchange',navigate);navigate();
