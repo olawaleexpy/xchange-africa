@@ -19,6 +19,26 @@ function updateDashboard(session) {
   loginForm.parentElement.hidden = loggedIn;
 
   if (loggedIn) {
+    const user = session.user;
+
+    customerEmail.textContent = user.email || 'Not available';
+
+    document.getElementById('customerName').textContent =
+      user.user_metadata?.full_name || 'Name not provided';
+
+    document.getElementById('customerCreated').textContent =
+      user.created_at
+        ? new Date(user.created_at).toLocaleDateString()
+        : 'Not available';
+  }
+}
+  const loggedIn = Boolean(session);
+
+  dashboard.hidden = !loggedIn;
+  accountForm.hidden = loggedIn;
+  loginForm.parentElement.hidden = loggedIn;
+
+  if (loggedIn) {
     customerEmail.textContent = session.user.email;
   }
 }
