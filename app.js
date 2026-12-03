@@ -23,35 +23,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!
 showRequests();
 document.getElementById('accountForm').addEventListener('submit', async (e) => {
   e.preventDefault();
-document.getElementById('loginForm').addEventListener('submit', async (e) => {
-  e.preventDefault();
 
-  const message = document.getElementById('loginMessage');
-  const button = e.currentTarget.querySelector('button[type="submit"]');
-
-  const email = document.getElementById('loginEmail').value.trim();
-  const password = document.getElementById('loginPassword').value;
-
-  button.disabled = true;
-  message.textContent = 'Signing in...';
-
-  try {
-    const { data, error } = await supabaseClient.auth.signInWithPassword({
-      email,
-      password
-    });
-
-    if (error) throw error;
-
-    message.textContent = 'Login successful! Welcome to XCHANGE AFRICA.';
-    e.currentTarget.reset();
-
-  } catch (error) {
-    message.textContent = error.message;
-  } finally {
-    button.disabled = false;
-  }
-});
   const form = e.currentTarget;
   const message = document.getElementById('accountMessage');
   const button = form.querySelector('button[type="submit"]');
@@ -64,23 +36,18 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
   message.textContent = 'Creating your account...';
 
   try {
-    const { data, error } = await supabaseClient.auth.signUp({
-      email: email,
-      password: password,
+    const { error } = await supabaseClient.auth.signUp({
+      email,
+      password,
       options: {
-        data: {
-          full_name: name
-        },
-        emailRedirectTo: window.location.origin +
-          window.location.pathname
+        data: { full_name: name },
+        emailRedirectTo: window.location.origin + window.location.pathname
       }
     });
 
     if (error) throw error;
 
-    message.textContent =
-      'Registration received! Please check your email to confirm your account.';
-
+    message.textContent = 'Registration received! Please check your email.';
     form.reset();
 
   } catch (error) {
@@ -89,15 +56,40 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
     button.disabled = false;
   }
 });
-document.getElementById('supportForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('supportResult').textContent='Support form preview complete. No message was sent.';e.target.reset()});
 
-.then(response => {
-  document.getElementById('accountMessage').textContent =
-    response.ok
-      ? 'Supabase server is reachable!'
-      : 'Supabase connection needs checking.';
-})
-.catch(() => {
-  document.getElementById('accountMessage').textContent =
-    'Could not reach Supabase. Check your connection.';
+
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const form = e.currentTarget;
+  const message = document.getElementById('loginMessage');
+  const button = form.querySelector('button[type="submit"]');
+
+  button.disabled = true;
+  message.textContent = 'Signing in...';
+
+  try {
+    const { error } = await supabaseClient.auth.signInWithPassword({
+      email: document.getElementById('loginEmail').value.trim(),
+      password: document.getElementById('loginPassword').value
+    });
+
+    if (error) throw error;
+
+    message.textContent = 'Login successful! Welcome to XCHANGE AFRICA.';
+    form.reset();
+
+  } catch (error) {
+    message.textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
+
+
+document.getElementById('supportForm').addEventListener('submit', e => {
+  e.preventDefault();
+  document.getElementById('supportResult').textContent =
+    'Support form preview complete. No message was sent.';
+  e.target.reset();
 });
