@@ -24,8 +24,7 @@ function updateDashboard(session) {
     customerEmail.textContent = user.email || 'Not available';
 
     document.getElementById('customerName').textContent =
-      user.user_metadata?.full_name || 'Name not provided';
-
+      user.user_metadata.full_name || 'Name not provided';
     document.getElementById('customerCreated').textContent =
       user.created_at
         ? new Date(user.created_at).toLocaleDateString()
