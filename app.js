@@ -90,11 +90,7 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
   }
 });
 document.getElementById('supportForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('supportResult').textContent='Support form preview complete. No message was sent.';e.target.reset()});
-fetch(`${SUPABASE_URL}/auth/v1/health`, {
-  headers: {
-    apikey: SUPABASE_KEY
-  }
-})
+
 .then(response => {
   document.getElementById('accountMessage').textContent =
     response.ok
