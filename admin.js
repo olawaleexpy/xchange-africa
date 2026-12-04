@@ -1,5 +1,7 @@
-const SUPABASE_URL = 'const SUPABASE_URL = 'https://ychknuyluzjmsnlldbsk.supabase.co';
-const SUPABASE_KEY = 'ridden;
+const SUPABASE_URL = 'https://ychknuyluzjmsnlldbsk.supabase.co';
+
+// Paste your existing Supabase publishable key privately here.
+const SUPABASE_KEY = 'sb_publishable_ExoqHOQvKR_hohfpggegzg_lPeGpQRP';
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
@@ -11,37 +13,41 @@ const adminPanel = document.getElementById('adminPanel');
 const adminEmail = document.getElementById('adminEmail');
 
 async function checkAdminAccess() {
-  adminMessage.textContent = 'Checking your account...';
+  try {
+    adminMessage.textContent = 'Checking your account...';
 
-  const { data: sessionData, error: sessionError } =
-    await supabaseClient.auth.getSession();
+    const { data: sessionData, error: sessionError } =
+      await supabaseClient.auth.getSession();
 
-  if (sessionError || !sessionData.session) {
-    adminMessage.textContent = 'Please log in first.';
-    return;
+    if (sessionError) throw sessionError;
+
+    if (!sessionData.session) {
+      adminMessage.textContent = 'Please log in first.';
+      return;
+    }
+
+    const user = sessionData.session.user;
+
+    const { data, error } = await supabaseClient
+      .from('admin_roles')
+      .select('role')
+      .eq('user_id', user.id)
+      .maybeSingle();
+
+    if (error) throw error;
+
+    if (!data || data.role !== 'admin') {
+      adminMessage.textContent = 'No admin role found.';
+      return;
+    }
+
+    adminMessage.textContent = 'Admin access verified.';
+    adminEmail.textContent = user.email;
+    adminPanel.hidden = false;
+
+  } catch (error) {
+    adminMessage.textContent = 'Error: ' + error.message;
   }
-
-  const user = sessionData.session.user;
-
-  const { data, error } = await supabaseClient
-    .from('admin_roles')
-    .select('role')
-    .eq('user_id', user.id)
-    .maybeSingle();
-
-  if (error) {
-  adminMessage.textContent = 'Database error: ' + error.message;
-  return;
-}
-
-if (!data || data.role !== 'admin') {
-  adminMessage.textContent = 'No admin role found for this account.';
-  return;
-}
-
-  adminMessage.textContent = 'Admin access verified.';
-  adminEmail.textContent = user.email;
-  adminPanel.hidden = false;
 }
 
 document.getElementById('logoutBtn').addEventListener('click', async () => {
