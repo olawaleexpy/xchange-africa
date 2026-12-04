@@ -119,6 +119,31 @@ if (refreshRatesBtn) {
     refreshRatesBtn.disabled = true;
     refreshRatesBtn.textContent = 'Refreshing...';
 
+    try {
+      await Promise.race([
+        loadCurrencyRates(),
+        new Promise((_, reject) =>
+          setTimeout(
+            () => reject(new Error('Refresh timed out')),
+            12000
+          )
+        )
+      ]);
+    } catch (error) {
+      console.error(error);
+      alert('Unable to refresh rates. Please try again.');
+    } finally {
+      refreshRatesBtn.disabled = false;
+      refreshRatesBtn.textContent = 'Refresh Rates';
+    }
+  });
+}
+
+if (refreshRatesBtn) {
+  refreshRatesBtn.addEventListener('click', async () => {
+    refreshRatesBtn.disabled = true;
+    refreshRatesBtn.textContent = 'Refreshing...';
+
     await loadCurrencyRates();
 
     refreshRatesBtn.disabled = false;
