@@ -65,5 +65,49 @@ document.getElementById('logoutBtn').addEventListener('click', async () => {
   await supabaseClient.auth.signOut();
   window.location.href = 'index.html';
 });
+async function loadCurrencyRates() {
+  const tbody = document.getElementById('currencyRatesBody');
 
+  if (!tbody) return;
+
+  try {
+    const response = await fetch(
+      'https://api.frankfurter.dev/v2/rates?base=USD'
+    );
+
+    if (!response.ok) {
+      throw new Error('Could not retrieve reference rates.');
+    }
+
+    const data = await response.json();
+
+    const rates = new Map(
+      data.map(item => [item.quote, item])
+    );
+
+    Array.from(tbody.rows).forEach(row => {
+      const match = row.cells[0].textContent.match(
+        /USD\s*\/\s*([A-Z]{3})/
+      );
+
+      if (!match) return;
+
+      const item = rates.get(match[1]);
+
+      if (item) {
+        row.cells[1].textContent =
+          Number(item.rate).toLocaleString();
+
+        row.cells[2].textContent =
+          'Reference rate · ' + item.date;
+      } else {
+        row.cells[1].textContent = 'Unavailable';
+        row.cells[2].textContent = 'Not supported';
+      }
+    });
+
+  } catch (error) {
+    console.error('Rate loading error:', error);
+  }
+}
 checkAdminAccess();
