@@ -86,7 +86,50 @@ async function loadCurrencyRates() {
     const rates = new Map(
       data.map(item => [item.quote, item])
     );
+const africanCurrencies = {
+  GHS: 'Ghana',
+  NGN: 'Nigeria',
+  ZAR: 'South Africa',
+  KES: 'Kenya',
+  UGX: 'Uganda',
+  TZS: 'Tanzania',
+  RWF: 'Rwanda',
+  ETB: 'Ethiopia',
+  EGP: 'Egypt',
+  MAD: 'Morocco',
+  TND: 'Tunisia',
+  DZD: 'Algeria',
+  XOF: 'West African CFA',
+  XAF: 'Central African CFA',
+  BWP: 'Botswana',
+  ZMW: 'Zambia',
+  MWK: 'Malawi',
+  MZN: 'Mozambique',
+  AOA: 'Angola',
+  NAD: 'Namibia',
+  GMD: 'Gambia',
+  LRD: 'Liberia',
+  SLE: 'Sierra Leone',
+  MUR: 'Mauritius',
+  SCR: 'Seychelles'
+};
 
+tbody.innerHTML = '';
+
+Object.entries(africanCurrencies).forEach(([code, country]) => {
+  const item = rates.get(code);
+  const row = tbody.insertRow();
+
+  row.insertCell().textContent = `USD / ${code} – ${country}`;
+
+  row.insertCell().textContent = item
+    ? Number(item.rate).toLocaleString()
+    : 'Unavailable';
+
+  row.insertCell().textContent = item
+    ? 'Updated: ' + item.date
+    : 'Not supported';
+});
     Array.from(tbody.rows).forEach(row => {
       const match = row.cells[0].textContent.match(
         /USD\s*\/\s*([A-Z]{3})/
