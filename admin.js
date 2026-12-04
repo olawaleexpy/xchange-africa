@@ -29,10 +29,15 @@ async function checkAdminAccess() {
     .eq('user_id', user.id)
     .maybeSingle();
 
-  if (error || !data || data.role !== 'admin') {
-    adminMessage.textContent = 'Access denied.';
-    return;
-  }
+  if (error) {
+  adminMessage.textContent = 'Database error: ' + error.message;
+  return;
+}
+
+if (!data || data.role !== 'admin') {
+  adminMessage.textContent = 'No admin role found for this account.';
+  return;
+}
 
   adminMessage.textContent = 'Admin access verified.';
   adminEmail.textContent = user.email;
