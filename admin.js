@@ -100,7 +100,7 @@ async function loadCurrencyRates() {
           Number(item.rate).toLocaleString();
 
         row.cells[2].textContent =
-          'Reference rate · ' + item.date;
+  'Updated: ' + item.date;
       } else {
         row.cells[1].textContent = 'Unavailable';
         row.cells[2].textContent = 'Not supported';
