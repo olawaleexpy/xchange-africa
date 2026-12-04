@@ -44,6 +44,7 @@ async function checkAdminAccess() {
     adminMessage.textContent = 'Admin access verified.';
     adminEmail.textContent = user.email;
     adminPanel.hidden = false;
+    loadCurrencyRates();
 const { data: customerCount, error: countError } =
   await supabaseClient.rpc('get_admin_customer_count');
 
