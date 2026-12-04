@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XCHANGE AFRICA | Admin</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header>
+    <h1>XCHANGE AFRICA</h1>
+    <p>One Africa. Many Currencies. One Platform.</p>
+  </header>
+
+  <main class="container">
+    <h2>Admin Dashboard</h2>
+    <p id="adminMessage">Checking admin access...</p>
+
+    <section id="adminPanel" hidden>
+      <h3>Welcome, Administrator</h3>
+      <p>Admin access verified.</p>
+      <p>Account: <span id="adminEmail"></span></p>
+      <button id="logoutBtn">Logout</button>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="admin.js?v=1"></script>
+</body>
+</html>
