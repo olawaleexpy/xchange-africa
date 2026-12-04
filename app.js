@@ -22,7 +22,7 @@ function updateDashboard(session) {
     const user = session.user;
 
     customerEmail.textContent = user.email || 'Not available';
-
+document.getElementById('accountStatus').textContent = 'Registered';
     document.getElementById('customerName').textContent =
       user.user_metadata.full_name || 'Name not provided';
     document.getElementById('customerCreated').textContent =
