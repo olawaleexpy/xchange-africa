@@ -44,6 +44,17 @@ async function checkAdminAccess() {
     adminMessage.textContent = 'Admin access verified.';
     adminEmail.textContent = user.email;
     adminPanel.hidden = false;
+const { data: customerCount, error: countError } =
+  await supabaseClient.rpc('get_admin_customer_count');
+
+const totalCustomers = document.getElementById('totalCustomers');
+
+if (countError) {
+  totalCustomers.textContent = 'Unable to load';
+} else {
+  totalCustomers.textContent =
+    Number(customerCount).toLocaleString();
+}
 
   } catch (error) {
     adminMessage.textContent = 'Error: ' + error.message;
