@@ -73,8 +73,9 @@ async function loadCurrencyRates() {
 
   try {
     const response = await fetch(
-      'https://api.frankfurter.dev/v2/rates?base=USD'
-    );
+  'https://api.frankfurter.dev/v2/rates?base=USD',
+  { signal: AbortSignal.timeout(10000) }
+);
 
     if (!response.ok) {
       throw new Error('Could not retrieve reference rates.');
