@@ -111,4 +111,17 @@ async function loadCurrencyRates() {
     console.error('Rate loading error:', error);
   }
 }
+const refreshRatesBtn = document.getElementById('refreshRatesBtn');
+
+if (refreshRatesBtn) {
+  refreshRatesBtn.addEventListener('click', async () => {
+    refreshRatesBtn.disabled = true;
+    refreshRatesBtn.textContent = 'Refreshing...';
+
+    await loadCurrencyRates();
+
+    refreshRatesBtn.disabled = false;
+    refreshRatesBtn.textContent = 'Refresh Rates';
+  });
+}
 checkAdminAccess();
