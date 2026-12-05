@@ -108,7 +108,50 @@
         <p id="accountMessage" class="form-message" aria-live="polite"></p>
         <p class="fineprint">Do not enter a real password. This prototype does not create or secure an account. Authentication will be connected after secure backend configuration.</p>
       </form>
-    </section>
+  <section id="converter" class="section">
+  <div class="page-heading">
+    <span class="eyebrow">CURRENCY TOOLS</span>
+    <h2>Currency Converter</h2>
+    <p>Calculate indicative currency values.</p>
+  </div>
+
+  <div class="form-card">
+    <label>Amount
+      <input type="number" id="convertAmount"
+        min="0" step="any" value="1">
+    </label>
+
+    <label>From
+      <select id="fromCurrency">
+        <option value="GHS">GHS - Ghana</option>
+        <option value="NGN">NGN - Nigeria</option>
+        <option value="USD">USD - US Dollar</option>
+        <option value="ZAR">ZAR - South Africa</option>
+        <option value="KES">KES - Kenya</option>
+      </select>
+    </label>
+
+    <label>To
+      <select id="toCurrency">
+        <option value="NGN">NGN - Nigeria</option>
+        <option value="GHS">GHS - Ghana</option>
+        <option value="USD">USD - US Dollar</option>
+        <option value="ZAR">ZAR - South Africa</option>
+        <option value="KES">KES - Kenya</option>
+      </select>
+    </label>
+
+    <button class="btn primary full" id="convertBtn"
+      type="button">Convert</button>
+
+    <p id="convertResult" class="form-message"
+      aria-live="polite">Enter an amount to begin.</p>
+
+    <p>Indicative reference calculation only. Not a live
+      trading quote or an exchange transaction.</p>
+  </div>
+</section> 
+ </section>
 
     <section id="support" class="page">
       <div class="page-heading"><span class="eyebrow">WE'RE HERE TO HELP</span><h1>Customer support</h1><p>Use this sample form to preview the support experience.</p></div>
