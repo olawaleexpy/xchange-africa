@@ -136,3 +136,59 @@ document.getElementById('supportForm').addEventListener('submit', e => {
     'Support form preview complete. No message was sent.';
   e.target.reset();
 });
+// XCHANGE AFRICA Reference Currency Converter
+const convertBtn = document.getElementById('convertBtn');
+
+if (convertBtn) {
+  convertBtn.addEventListener('click', async () => {
+    const amount = Number(
+      document.getElementById('convertAmount').value
+    );
+
+    const from = document.getElementById('fromCurrency').value;
+    const to = document.getElementById('toCurrency').value;
+    const result = document.getElementById('convertResult');
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+      result.textContent = 'Enter a valid amount.';
+      return;
+    }
+
+    convertBtn.disabled = true;
+    result.textContent = 'Calculating...';
+
+    try {
+      const response = await fetch(
+        'https://api.frankfurter.dev/v2/rates?base=USD'
+      );
+
+      if (!response.ok) {
+        throw new Error('Rates are temporarily unavailable.');
+      }
+
+      const data = await response.json();
+      const rates = { USD: 1 };
+
+      data.forEach(item => {
+        rates[item.quote] = Number(item.rate);
+      });
+
+      if (!rates[from] || !rates[to]) {
+        throw new Error('One of these currencies is unavailable.');
+      }
+
+      const converted = amount * rates[to] / rates[from];
+
+      result.textContent =
+        `${amount.toLocaleString()} ${from} = ` +
+        `${converted.toLocaleString(undefined, {
+          maximumFractionDigits: 4
+        })} ${to}`;
+
+    } catch (error) {
+      result.textContent = error.message;
+    } finally {
+      convertBtn.disabled = false;
+    }
+  });
+}
