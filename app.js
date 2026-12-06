@@ -209,3 +209,39 @@ if (swapCurrenciesBtn) {
       'Currencies swapped. Tap Convert to calculate.';
   });
 }
+// Automatic reference conversion
+const autoConvertAmount =
+  document.getElementById('convertAmount');
+
+const autoConvertFrom =
+  document.getElementById('fromCurrency');
+
+const autoConvertTo =
+  document.getElementById('toCurrency');
+
+const autoSwapButton =
+  document.getElementById('swapCurrenciesBtn');
+
+if (autoConvertAmount) {
+  autoConvertAmount.addEventListener('change', () => {
+    convertBtn.click();
+  });
+}
+
+if (autoConvertFrom) {
+  autoConvertFrom.addEventListener('change', () => {
+    convertBtn.click();
+  });
+}
+
+if (autoConvertTo) {
+  autoConvertTo.addEventListener('change', () => {
+    convertBtn.click();
+  });
+}
+
+if (autoSwapButton) {
+  autoSwapButton.addEventListener('click', () => {
+    convertBtn.click();
+  });
+}
