@@ -192,3 +192,20 @@ if (convertBtn) {
     }
   });
 }
+// Swap converter currencies
+const swapCurrenciesBtn =
+  document.getElementById('swapCurrenciesBtn');
+
+if (swapCurrenciesBtn) {
+  swapCurrenciesBtn.addEventListener('click', () => {
+    const from = document.getElementById('fromCurrency');
+    const to = document.getElementById('toCurrency');
+
+    const previousFrom = from.value;
+    from.value = to.value;
+    to.value = previousFrom;
+
+    document.getElementById('convertResult').textContent =
+      'Currencies swapped. Tap Convert to calculate.';
+  });
+}
