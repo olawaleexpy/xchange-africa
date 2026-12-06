@@ -223,7 +223,7 @@ const autoSwapButton =
   document.getElementById('swapCurrenciesBtn');
 
 if (autoConvertAmount) {
-  autoConvertAmount.addEventListener('change', () => {
+  autoConvertAmount.addEventListener('imput', () => {
     convertBtn.click();
   });
 }
