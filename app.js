@@ -167,6 +167,12 @@ if (convertBtn) {
       }
 
       const data = await response.json();
+      const rateUpdated = document.getElementById('rateUpdated');
+
+if (rateUpdated && data.length > 0) {
+  rateUpdated.textContent =
+    'Reference rates published: ' + data[0].date;
+}
       const rates = { USD: 1 };
 
       data.forEach(item => {
